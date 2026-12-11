@@ -1,0 +1,59 @@
+{
+  "metadata": {
+    "source": "CoinGecko Onchain API v3 schema (recorded offline fixture)",
+    "mint": "So11111111111111111111111111111111111111112",
+    "tier": "demo"
+  },
+  "endpoints": {
+    "/onchain/networks/solana/tokens/So11111111111111111111111111111111111111112": {
+      "status": 200,
+      "body": {
+        "data": {
+          "id": "solana_So11111111111111111111111111111111111111112",
+          "type": "token",
+          "attributes": {
+            "symbol": "SOL",
+            "name": "Wrapped SOL",
+            "fdv_usd": "85400000000",
+            "volume_usd": {"h24": "2450000000.0"}
+          }
+        }
+      }
+    },
+    "/onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/pools": {
+      "status": 200,
+      "body": {
+        "data": [
+          {
+            "id": "solana_58oQChx4yWmvKdwLLZzBi4ChoCc2fqCUWBkwMihLYQo2",
+            "attributes": {
+              "address": "58oQChx4yWmvKdwLLZzBi4ChoCc2fqCUWBkwMihLYQo2",
+              "reserve_in_usd": "125000000.50"
+            }
+          }
+        ]
+      }
+    },
+    "/onchain/networks/solana/pools/58oQChx4yWmvKdwLLZzBi4ChoCc2fqCUWBkwMihLYQo2/ohlcv/day?aggregate=1&limit=7": {
+      "status": 200,
+      "body": {
+        "data": {
+          "attributes": {
+            "ohlcv_list": [
+              [1733788800, 215.0, 224.0, 210.0, 219.5, 98000000.0],
+              [1733702400, 210.0, 218.0, 205.0, 215.0, 87000000.0]
+            ]
+          }
+        }
+      }
+    },
+    "/onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/top_holders": {
+      "status": 403,
+      "body": {"error": "This endpoint requires Analyst plan or higher"}
+    },
+    "/onchain/search/pools?query=SOL&network=solana": {
+      "status": 200,
+      "body": {"data": [{"id": "pool_1"}, {"id": "pool_2"}, {"id": "pool_3"}]}
+    }
+  }
+}
