@@ -127,6 +127,43 @@ hardcoded or logged.
 - This is a screening tool. It does not check mint/freeze authority, LP lock
   status, or contract code, and a PASS is not investment advice.
 
+## How CoinGecko API is used
+
+CoinGecko is the only data source and the core of the product. For each token
+Sentinel calls the CoinGecko onchain API (network `solana`) for five data
+groups: token info (FDV, 24h volume), token pools and total liquidity
+(`reserve_in_usd`), 7-day OHLCV on the top pool, top-10 holder share
+(Analyst tier), and comparable pools. Every value that reaches a rule is
+first written to the evidence ledger with its endpoint URL, raw value, UTC
+timestamp, and HTTP status, so a verdict can be audited back to the exact
+CoinGecko response it came from. Data: CoinGecko API, attributed per the
+CoinGecko attribution guide.
+
+## How Solana is used
+
+Sentinel works on Solana onchain data end to end: the input is a Solana mint
+address, pools/liquidity/OHLCV/holders are the token's Solana DEX pools and
+holder distribution as indexed by CoinGecko's `solana` network, and the
+read-only wallet mode evaluates the Solana mints held by a given Solana
+wallet address. It never requests keys and never signs transactions — the
+FAQ for this track allows agents that do not trade.
+
+## Built during the hackathon
+
+Sentinel was built from scratch during the Long Tail hackathon (10–11 Dec
+2026): the CoinGecko client, the four risk rules, the evidence ledger,
+watchlist diffing, read-only wallet mode, the offline fixture replay, the
+8-test suite, and the demo video are all new work for this submission. No
+pre-existing project was reused.
+
+## Screenshots
+
+![Sentinel demo — verdict and evidence ledger](screenshots/demo-20.png)
+![Sentinel demo — live SOL run](screenshots/demo-55.png)
+![Sentinel demo — watchlist alert](screenshots/demo-90.png)
+
+Frames from the 105-second demo video submitted with this entry.
+
 ## License
 
 MIT. Data: CoinGecko API (Analyst tier for live runs). Built for the Superteam
